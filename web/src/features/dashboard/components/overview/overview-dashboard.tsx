@@ -606,9 +606,7 @@ export function OverviewDashboard() {
 
   return (
     <SectionPageLayout className='cosmic-overview'>
-      <SectionPageLayout.Title>
-        {t('Overview')}
-      </SectionPageLayout.Title>
+      <SectionPageLayout.Title>{t('Overview')}</SectionPageLayout.Title>
       <SectionPageLayout.Actions>
         {setupStatusReady && setupComplete && (
           <Button
@@ -646,7 +644,7 @@ export function OverviewDashboard() {
 
           <div id={setupGuideId} hidden={!setupGuideExpanded}>
             {setupGuideExpanded && (
-              <CardStaggerContainer className='grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]'>
+              <CardStaggerContainer className='grid items-stretch gap-4'>
                 <CardStaggerItem className='bg-card h-full overflow-hidden rounded-2xl border shadow-xs'>
                   <div className='relative h-full overflow-hidden p-4 sm:p-5'>
                     <SetupGuideBackdrop />
@@ -707,7 +705,6 @@ export function OverviewDashboard() {
                     </div>
                   </div>
                 </CardStaggerItem>
-
               </CardStaggerContainer>
             )}
           </div>
@@ -743,12 +740,6 @@ export function OverviewDashboard() {
                     </div>
 
                     <div className='flex flex-wrap items-center gap-2'>
-                      {visibleQuickActions.map((action) => (
-                        <CompactQuickAction
-                          key={action.title}
-                          action={action}
-                        />
-                      ))}
                       <Button
                         variant='outline'
                         size='sm'

@@ -23,7 +23,7 @@ For commercial licensing, please contact support@quantumnous.com
 
 .cosmic-backdrop {
   position: fixed;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
   inset: 0;
@@ -140,21 +140,14 @@ For commercial licensing, please contact support@quantumnous.com
   transform: rotate(-22deg);
 }
 
-.cosmic-workspace > header,
-.cosmic-workspace > div {
-  position: relative;
-  z-index: 1;
-}
-
-.cosmic-workspace [data-sidebar='sidebar'] {
+.cosmic-shell [data-sidebar='sidebar'] {
   border-color: color-mix(in oklch, var(--border) 65%, transparent);
   background-color: color-mix(in oklch, var(--sidebar) 88%, transparent);
   backdrop-filter: blur(24px);
 }
 
-.cosmic-workspace [data-slot='sidebar-inset'] {
-  background-color: color-mix(in oklch, var(--background) 78%, transparent);
-  backdrop-filter: blur(4px);
+.cosmic-workspace {
+  background-color: color-mix(in oklch, var(--background) 25%, transparent);
 }
 
 .cosmic-app-header {

@@ -118,27 +118,29 @@ describe('overview setup guide', () => {
     })
     await renderOverview()
 
+    await screen.findByRole('button', { name: 'Setup guide' })
     expect(
-      await screen.findByRole('heading', { name: 'Usage at a glance' })
+      screen.getByRole('heading', { name: 'Usage at a glance' })
     ).toBeVisible()
     expect(
       screen.queryByRole('heading', { name: 'Performance health' })
     ).not.toBeInTheDocument()
   })
 
-  it('shows usage first and only a header entry when setup is complete', async () => {
+  it('shows usage and quick actions with the guide collapsed when setup is complete', async () => {
     await renderOverview()
 
     const toggle = await screen.findByRole('button', { name: 'Setup guide' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(
       screen.getAllByRole('heading').map((heading) => heading.textContent)
-    ).toEqual(['Overview', 'Usage at a glance'])
+    ).toEqual(['Overview', 'Usage at a glance', 'Recommended actions'])
     expect(screen.queryByText('Setup guide complete')).not.toBeInTheDocument()
     expect(screen.queryByText('Setup progress: 3/3')).not.toBeInTheDocument()
-    for (const name of ['API Keys', 'Channels', 'Usage Logs', 'Pricing']) {
-      expect(screen.queryByRole('button', { name })).not.toBeInTheDocument()
+    for (const name of ['API Keys', 'Usage Logs', 'Pricing']) {
+      expect(screen.getByRole('button', { name })).toBeVisible()
     }
+    expect(screen.queryByRole('button', { name: 'Channels' })).not.toBeInTheDocument()
     const panel = document.getElementById(
       toggle.getAttribute('aria-controls') ?? ''
     )
@@ -155,7 +157,9 @@ describe('overview setup guide', () => {
       await renderOverview()
 
       expect(
-        await screen.findByRole('heading', { name: 'Recommended actions' })
+        await screen.findByRole('heading', {
+          name: 'Build on your API gateway in minutes',
+        })
       ).toBeVisible()
       expect(
         screen.getAllByRole('heading').map((heading) => heading.textContent)
