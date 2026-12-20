@@ -68,7 +68,7 @@ export function PanelWrapper(props: PanelWrapperProps) {
   const resolvedEmptyMessage = props.emptyMessage ?? t('No data available')
   const height = props.height ?? 'h-64'
   const frameClassName = cn(
-    'relative overflow-hidden rounded-2xl border bg-card/60 backdrop-blur-md shadow-xs transition-all duration-300 hover:border-primary/30 hover:shadow-md hover:bg-card/80 group',
+    'cosmic-overview-lift relative group overflow-hidden rounded-2xl border bg-card/60 shadow-xs backdrop-blur-md transition-all duration-300 hover:border-primary/30 hover:bg-card/80 hover:shadow-md',
     props.className
   )
 

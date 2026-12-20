@@ -221,6 +221,57 @@ function SetupGuideBackdrop(props: { compact?: boolean }) {
   )
 }
 
+const COSMIC_STAR_POSITIONS = [
+  'left-[7%] top-[9%] size-1',
+  'left-[18%] top-[27%] size-0.5',
+  'left-[36%] top-[12%] size-1.5',
+  'left-[53%] top-[34%] size-0.5',
+  'left-[68%] top-[15%] size-1',
+  'left-[82%] top-[38%] size-1.5',
+  'left-[92%] top-[19%] size-0.5',
+  'left-[12%] top-[62%] size-1.5',
+  'left-[72%] top-[71%] size-0.5',
+  'left-[42%] top-[83%] size-1',
+] as const
+
+function CosmicOverviewBackdrop() {
+  return (
+    <div
+      className='pointer-events-none absolute inset-0 -z-10 overflow-hidden'
+      aria-hidden='true'
+    >
+      <div className='cosmic-overview-stars absolute inset-0' />
+      <div className='cosmic-aurora-flow cosmic-overview-nebula absolute -top-44 left-[15%] h-[34rem] w-[70rem] rounded-full blur-3xl' />
+
+      <div className='cosmic-star-drift absolute top-56 left-[4%] hidden size-24 sm:block'>
+        <span className='cosmic-overview-orbit absolute -inset-x-7 top-[42%] h-8' />
+        <span className='cosmic-overview-planet cosmic-overview-planet-blue absolute inset-0' />
+      </div>
+
+      <div className='cosmic-star-drift absolute top-5 right-[4%] hidden size-40 lg:block'>
+        <span className='cosmic-blackhole-disk absolute inset-1 rounded-full bg-[conic-gradient(from_20deg,transparent_0deg,rgba(56,189,248,0.2)_42deg,rgba(167,139,250,0.95)_108deg,rgba(34,211,238,0.55)_165deg,transparent_225deg,rgba(217,70,239,0.7)_292deg,transparent_360deg)] blur-[1px]' />
+        <span className='cosmic-photon-ring absolute inset-[21%] rounded-full border border-violet-200/60' />
+        <span className='cosmic-overview-black-hole-core absolute inset-[34%]' />
+      </div>
+
+      <div className='cosmic-star-drift absolute right-[18%] bottom-20 hidden size-9 md:block'>
+        <span className='cosmic-overview-planet cosmic-overview-planet-amber absolute inset-0' />
+      </div>
+
+      {COSMIC_STAR_POSITIONS.map((position, index) => (
+        <span
+          key={position}
+          className={cn(
+            'cosmic-twinkle absolute rounded-full bg-sky-500 shadow-[0_0_10px_2px_rgba(125,211,252,0.5)] dark:bg-sky-100',
+            position
+          )}
+          style={{ animationDelay: `${index * -0.37}s` }}
+        />
+      ))}
+    </div>
+  )
+}
+
 function StartStepItem(props: {
   step: StartStep
   index: number
@@ -251,7 +302,7 @@ function StartStepItem(props: {
 
       <Link
         to={props.step.to}
-        className='bg-background/70 hover:bg-muted/50 focus-visible:ring-ring flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left shadow-xs transition-colors outline-none focus-visible:ring-2'
+        className='cosmic-overview-lift bg-background/70 hover:bg-muted/50 focus-visible:ring-ring flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left shadow-xs transition-colors outline-none hover:shadow-sm focus-visible:ring-2'
       >
         <span className='flex min-w-0 items-start gap-2.5'>
           <span className='bg-muted mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg'>
@@ -426,7 +477,7 @@ function QuickActionItem(props: { action: QuickAction }) {
   return (
     <Button
       variant='outline'
-      className='h-auto justify-start rounded-xl px-3 py-3 text-left'
+      className='cosmic-overview-lift h-auto justify-start rounded-xl px-3 py-3 text-left hover:shadow-sm'
       render={<Link to={props.action.to} />}
     >
       <span className='bg-muted flex size-9 shrink-0 items-center justify-center rounded-lg'>
@@ -648,7 +699,10 @@ export function OverviewDashboard() {
         )}
       </SectionPageLayout.Actions>
       <SectionPageLayout.Content>
-        <div className='flex flex-col gap-4'>
+        <div className='relative isolate flex min-h-full flex-col gap-4'>
+          <CosmicOverviewBackdrop />
+          <SummaryCards />
+
           <div id={setupGuideId} hidden={!setupGuideExpanded}>
             {setupGuideExpanded && (
               <CardStaggerContainer className='grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]'>
@@ -788,8 +842,6 @@ export function OverviewDashboard() {
               </CardStaggerItem>
             </CardStaggerContainer>
           )}
-
-          <SummaryCards />
 
           {showContentPanels && (
             <CardStaggerContainer

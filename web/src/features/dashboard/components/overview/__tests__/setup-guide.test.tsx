@@ -127,6 +127,30 @@ describe('overview setup guide', () => {
     expect(panel).not.toBeVisible()
   })
 
+  it(
+    'places the usage summary before the setup guide when setup is incomplete',
+    async () => {
+      useAuthStore
+        .getState()
+        .auth.setUser({ id: 1, username: 'new-user', role: 1 })
+      await renderOverview()
+
+      expect(
+        await screen.findByRole('heading', {
+          name: 'Keep the platform ready',
+        })
+      ).toBeVisible()
+      expect(
+        screen.getAllByRole('heading').map((heading) => heading.textContent)
+      ).toEqual([
+        'Overview',
+        'Usage at a glance',
+        'Build on your API gateway in minutes',
+        'Keep the platform ready',
+      ])
+    }
+  )
+
   it('toggles the completed guide with the keyboard and restores focus after hiding it', async () => {
     const user = userEvent.setup()
     await renderOverview()

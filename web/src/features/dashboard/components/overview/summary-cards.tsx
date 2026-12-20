@@ -253,7 +253,7 @@ export function SummaryCards() {
   })
 
   return (
-    <div className='relative overflow-hidden rounded-2xl border bg-card/60 backdrop-blur-md shadow-xs transition-all hover:shadow-md border-white/10 dark:border-white/5'>
+    <div className='cosmic-overview-lift relative overflow-hidden rounded-2xl border border-white/10 bg-card/60 shadow-xs backdrop-blur-md transition-all duration-300 hover:shadow-md dark:border-white/5'>
       <div className='absolute inset-0 bg-[radial-gradient(ellipse_100%_100%_at_50%_0%,color-mix(in_oklch,var(--primary)_8%,transparent),transparent)] pointer-events-none' aria-hidden='true' />
       <div className='grid xl:grid-cols-[minmax(0,1fr)_19rem]'>
         <div className='flex flex-col gap-2.5 p-3 sm:gap-3 sm:p-5'>

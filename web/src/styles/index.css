@@ -840,7 +840,8 @@ For commercial licensing, please contact support@quantumnous.com
   .cosmic-photon-ring,
   .cosmic-radar-sweep,
   .cosmic-star-drift,
-  .cosmic-border-flow {
+  .cosmic-border-flow,
+  .cosmic-overview-stars::after {
     animation: none !important;
   }
 }
@@ -953,3 +954,106 @@ For commercial licensing, please contact support@quantumnous.com
   animation: cosmic-border-flow 6s ease infinite;
 }
 
+.cosmic-overview-stars {
+  background-image:
+    radial-gradient(
+      1px 1px at 21px 34px,
+      color-mix(in oklch, var(--primary) 72%, white) 98%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 116px 82px,
+      color-mix(in oklch, var(--foreground) 58%, transparent) 98%,
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 176px 138px,
+      color-mix(in oklch, var(--primary) 78%, white) 98%,
+      transparent
+    );
+  background-size: 230px 190px, 310px 260px, 390px 320px;
+  opacity: 0.44;
+}
+
+.cosmic-overview-stars::after {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    radial-gradient(
+      1px 1px at 38px 64px,
+      color-mix(in oklch, var(--foreground) 75%, transparent) 98%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 192px 123px,
+      color-mix(in oklch, var(--primary) 72%, white) 98%,
+      transparent
+    );
+  background-size: 270px 220px, 350px 290px;
+  animation: cosmic-star-drift 12s ease-in-out infinite;
+  content: '';
+}
+
+.dark .cosmic-overview-stars {
+  opacity: 0.68;
+}
+
+.cosmic-overview-nebula {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklch, var(--chart-2) 28%, transparent),
+    color-mix(in oklch, var(--primary) 16%, transparent) 38%,
+    transparent 72%
+  );
+  opacity: 0.3;
+}
+
+.cosmic-overview-planet {
+  border-radius: 50%;
+  box-shadow:
+    inset -15px -10px 25px rgb(8 15 38 / 42%),
+    0 0 28px color-mix(in oklch, var(--primary) 22%, transparent);
+}
+
+.cosmic-overview-planet-blue {
+  background: radial-gradient(
+    circle at 32% 26%,
+    #dbeafe 0%,
+    #60a5fa 22%,
+    #4f46e5 56%,
+    #172554 100%
+  );
+}
+
+.cosmic-overview-planet-amber {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #fef3c7 0%,
+    #fbbf24 24%,
+    #c2410c 64%,
+    #431407 100%
+  );
+}
+
+.cosmic-overview-orbit {
+  border: 1px solid color-mix(in oklch, var(--primary) 34%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px color-mix(in oklch, var(--primary) 14%, transparent);
+  transform: rotate(-24deg);
+}
+
+.cosmic-overview-black-hole-core {
+  border-radius: 50%;
+  background: #02030a;
+  box-shadow: 0 0 24px 10px rgb(2 3 10 / 88%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cosmic-overview-lift {
+    transition: transform 240ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .cosmic-overview-lift:hover {
+    transform: translateY(-2px);
+  }
+}
