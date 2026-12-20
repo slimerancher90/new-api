@@ -28,6 +28,7 @@ import { useAuthStore } from '@/stores/auth-store'
 
 import { AppHeader } from './app-header'
 import { AppSidebar } from './app-sidebar'
+import { CosmicBackdrop } from './cosmic-backdrop'
 
 type AuthenticatedLayoutProps = {
   children?: React.ReactNode
@@ -42,7 +43,8 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
   return (
     <LayoutProvider>
       <SearchProvider>
-        <SidebarProvider defaultOpen={defaultOpen} className='flex-col'>
+        <SidebarProvider defaultOpen={defaultOpen} className='cosmic-shell flex-col'>
+          <CosmicBackdrop />
           <SkipToMain />
           <AppHeader />
           <div className='flex min-h-0 w-full flex-1'>
@@ -50,7 +52,7 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
             <SidebarInset
               id='content'
               className={cn(
-                '@container/content',
+                'cosmic-workspace @container/content',
                 'h-[calc(100svh-var(--app-header-height,0px))]',
                 'min-h-0 overflow-hidden',
                 'peer-data-[variant=inset]:h-[calc(100svh-var(--app-header-height,0px)-(var(--spacing)*4))]'

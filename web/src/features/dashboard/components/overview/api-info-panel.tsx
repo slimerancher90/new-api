@@ -49,6 +49,7 @@ export function ApiInfoPanel() {
 
   return (
     <PanelWrapper
+      aria-label={t('API Info')}
       title={
         <span className='flex items-center gap-2'>
           <IconBadge tone='info' size='sm'>
@@ -61,10 +62,10 @@ export function ApiInfoPanel() {
       loading={loading}
       empty={!list.length}
       emptyMessage={t('No API routes configured')}
-      height='h-72'
+      height='h-20'
       contentClassName='p-0'
     >
-      <ScrollArea className='h-72'>
+      <ScrollArea className='max-h-52 [&_[data-slot=scroll-area-viewport]]:max-h-52'>
         <div>
           {list.map((item: ApiInfoItem, idx: number) => (
             <div

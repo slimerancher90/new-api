@@ -107,6 +107,25 @@ async function renderOverview() {
 }
 
 describe('overview setup guide', () => {
+  it('keeps the Overview free of the Performance Health panel for admins', async () => {
+    useAuthStore.getState().auth.setUser({
+      id: 1,
+      username: 'dashboard-admin',
+      role: 999,
+      quota: 1000000,
+      used_quota: 1000,
+      request_count: 1,
+    })
+    await renderOverview()
+
+    expect(
+      await screen.findByRole('heading', { name: 'Usage at a glance' })
+    ).toBeVisible()
+    expect(
+      screen.queryByRole('heading', { name: 'Performance health' })
+    ).not.toBeInTheDocument()
+  })
+
   it('shows usage first and only a header entry when setup is complete', async () => {
     await renderOverview()
 
@@ -136,17 +155,15 @@ describe('overview setup guide', () => {
       await renderOverview()
 
       expect(
-        await screen.findByRole('heading', {
-          name: 'Keep the platform ready',
-        })
+        await screen.findByRole('heading', { name: 'Recommended actions' })
       ).toBeVisible()
       expect(
         screen.getAllByRole('heading').map((heading) => heading.textContent)
       ).toEqual([
         'Overview',
         'Usage at a glance',
+        'Recommended actions',
         'Build on your API gateway in minutes',
-        'Keep the platform ready',
       ])
     }
   )

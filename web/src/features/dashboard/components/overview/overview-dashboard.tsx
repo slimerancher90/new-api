@@ -66,7 +66,6 @@ import {
 import { AnnouncementsPanel } from './announcements-panel'
 import { ApiInfoPanel } from './api-info-panel'
 import { FAQPanel } from './faq-panel'
-import { PerformanceHealthPanel } from './performance-health-panel'
 import { SummaryCards } from './summary-cards'
 import { UptimePanel } from './uptime-panel'
 
@@ -218,57 +217,6 @@ function SetupGuideBackdrop(props: { compact?: boolean }) {
         aria-hidden='true'
       />
     </>
-  )
-}
-
-const COSMIC_STAR_POSITIONS = [
-  'left-[7%] top-[9%] size-1',
-  'left-[18%] top-[27%] size-0.5',
-  'left-[36%] top-[12%] size-1.5',
-  'left-[53%] top-[34%] size-0.5',
-  'left-[68%] top-[15%] size-1',
-  'left-[82%] top-[38%] size-1.5',
-  'left-[92%] top-[19%] size-0.5',
-  'left-[12%] top-[62%] size-1.5',
-  'left-[72%] top-[71%] size-0.5',
-  'left-[42%] top-[83%] size-1',
-] as const
-
-function CosmicOverviewBackdrop() {
-  return (
-    <div
-      className='pointer-events-none absolute inset-0 -z-10 overflow-hidden'
-      aria-hidden='true'
-    >
-      <div className='cosmic-overview-stars absolute inset-0' />
-      <div className='cosmic-aurora-flow cosmic-overview-nebula absolute -top-44 left-[15%] h-[34rem] w-[70rem] rounded-full blur-3xl' />
-
-      <div className='cosmic-star-drift absolute top-56 left-[4%] hidden size-24 sm:block'>
-        <span className='cosmic-overview-orbit absolute -inset-x-7 top-[42%] h-8' />
-        <span className='cosmic-overview-planet cosmic-overview-planet-blue absolute inset-0' />
-      </div>
-
-      <div className='cosmic-star-drift absolute top-5 right-[4%] hidden size-40 lg:block'>
-        <span className='cosmic-blackhole-disk absolute inset-1 rounded-full bg-[conic-gradient(from_20deg,transparent_0deg,rgba(56,189,248,0.2)_42deg,rgba(167,139,250,0.95)_108deg,rgba(34,211,238,0.55)_165deg,transparent_225deg,rgba(217,70,239,0.7)_292deg,transparent_360deg)] blur-[1px]' />
-        <span className='cosmic-photon-ring absolute inset-[21%] rounded-full border border-violet-200/60' />
-        <span className='cosmic-overview-black-hole-core absolute inset-[34%]' />
-      </div>
-
-      <div className='cosmic-star-drift absolute right-[18%] bottom-20 hidden size-9 md:block'>
-        <span className='cosmic-overview-planet cosmic-overview-planet-amber absolute inset-0' />
-      </div>
-
-      {COSMIC_STAR_POSITIONS.map((position, index) => (
-        <span
-          key={position}
-          className={cn(
-            'cosmic-twinkle absolute rounded-full bg-sky-500 shadow-[0_0_10px_2px_rgba(125,211,252,0.5)] dark:bg-sky-100',
-            position
-          )}
-          style={{ animationDelay: `${index * -0.37}s` }}
-        />
-      ))}
-    </div>
   )
 }
 
@@ -471,30 +419,6 @@ function RequestPreview(props: {
   )
 }
 
-function QuickActionItem(props: { action: QuickAction }) {
-  const Icon = props.action.icon
-
-  return (
-    <Button
-      variant='outline'
-      className='cosmic-overview-lift h-auto justify-start rounded-xl px-3 py-3 text-left hover:shadow-sm'
-      render={<Link to={props.action.to} />}
-    >
-      <span className='bg-muted flex size-9 shrink-0 items-center justify-center rounded-lg'>
-        <Icon className='size-4' aria-hidden='true' />
-      </span>
-      <span className='flex min-w-0 flex-1 flex-col gap-0.5'>
-        <span className='truncate text-sm font-medium'>
-          {props.action.title}
-        </span>
-        <span className='text-muted-foreground line-clamp-2 text-xs leading-relaxed'>
-          {props.action.description}
-        </span>
-      </span>
-    </Button>
-  )
-}
-
 function CompactQuickAction(props: { action: QuickAction }) {
   const Icon = props.action.icon
 
@@ -665,9 +589,11 @@ export function OverviewDashboard() {
   const setupStatusReady = apiKeysQuery.isFetched && Boolean(user)
   const setupGuideExpanded =
     manualSetupGuideExpanded ?? (setupStatusReady && !setupComplete)
-  const showLeftContentPanels =
-    isAdmin || showApiInfoPanel || showAnnouncementsPanel || showFAQPanel
-  const showContentPanels = showLeftContentPanels || showUptimePanel
+  const showContentPanels =
+    showApiInfoPanel ||
+    showAnnouncementsPanel ||
+    showFAQPanel ||
+    showUptimePanel
 
   const handleSetupGuideToggle = () => {
     const nextExpanded = !setupGuideExpanded
@@ -679,8 +605,8 @@ export function OverviewDashboard() {
   }
 
   return (
-    <SectionPageLayout className="relative bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,color-mix(in_oklch,var(--primary)_15%,transparent),transparent)]">
-      <SectionPageLayout.Title className="text-2xl font-bold tracking-tight text-foreground/90">
+    <SectionPageLayout className='cosmic-overview'>
+      <SectionPageLayout.Title>
         {t('Overview')}
       </SectionPageLayout.Title>
       <SectionPageLayout.Actions>
@@ -699,9 +625,24 @@ export function OverviewDashboard() {
         )}
       </SectionPageLayout.Actions>
       <SectionPageLayout.Content>
-        <div className='relative isolate flex min-h-full flex-col gap-4'>
-          <CosmicOverviewBackdrop />
-          <SummaryCards />
+        <div className='flex min-h-full flex-col gap-4'>
+          <div className='grid items-stretch gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(17rem,0.75fr)]'>
+            <SummaryCards />
+            <div className='cosmic-surface flex h-full flex-col justify-center rounded-2xl border p-4 shadow-sm sm:p-5'>
+              <div className='mb-3 flex items-end justify-between gap-2'>
+                <div>
+                  <h3 className='text-sm font-semibold'>{t('Recommended actions')}</h3>
+                  <p className='text-muted-foreground mt-0.5 text-xs'>{t('Keep the platform ready')}</p>
+                </div>
+                <ArrowRight className='text-muted-foreground size-4' aria-hidden='true' />
+              </div>
+              <div className='grid grid-cols-2 gap-2'>
+                {visibleQuickActions.map((action) => (
+                  <CompactQuickAction key={action.title} action={action} />
+                ))}
+              </div>
+            </div>
+          </div>
 
           <div id={setupGuideId} hidden={!setupGuideExpanded}>
             {setupGuideExpanded && (
@@ -767,23 +708,6 @@ export function OverviewDashboard() {
                   </div>
                 </CardStaggerItem>
 
-                <CardStaggerItem className='bg-card h-full rounded-2xl border p-4 shadow-xs sm:p-5'>
-                  <div className='flex h-full flex-col gap-4'>
-                    <div className='flex flex-col gap-1'>
-                      <div className='text-muted-foreground text-xs font-medium tracking-wider uppercase'>
-                        {t('Recommended actions')}
-                      </div>
-                      <h3 className='text-lg font-semibold tracking-tight'>
-                        {t('Keep the platform ready')}
-                      </h3>
-                    </div>
-                    <div className='grid gap-2'>
-                      {visibleQuickActions.map((action) => (
-                        <QuickActionItem key={action.title} action={action} />
-                      ))}
-                    </div>
-                  </div>
-                </CardStaggerItem>
               </CardStaggerContainer>
             )}
           </div>
@@ -844,48 +768,24 @@ export function OverviewDashboard() {
           )}
 
           {showContentPanels && (
-            <CardStaggerContainer
-              className={cn(
-                'grid grid-cols-1 gap-4',
-                showLeftContentPanels &&
-                  showUptimePanel &&
-                  'xl:grid-cols-[minmax(0,1fr)_22rem]'
+            <CardStaggerContainer className='grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12'>
+              {showApiInfoPanel && (
+                <CardStaggerItem className='md:col-span-2 xl:col-span-5'>
+                  <ApiInfoPanel />
+                </CardStaggerItem>
               )}
-            >
-              {showLeftContentPanels && (
-                <div
-                  className={cn(
-                    'grid min-w-0 grid-cols-1 gap-4',
-                    (showApiInfoPanel ||
-                      showAnnouncementsPanel ||
-                      showFAQPanel) &&
-                      'lg:grid-cols-2'
-                  )}
-                >
-                  {isAdmin && (
-                    <CardStaggerItem className='lg:col-span-2'>
-                      <PerformanceHealthPanel />
-                    </CardStaggerItem>
-                  )}
-                  {showApiInfoPanel && (
-                    <CardStaggerItem>
-                      <ApiInfoPanel />
-                    </CardStaggerItem>
-                  )}
-                  {showAnnouncementsPanel && (
-                    <CardStaggerItem>
-                      <AnnouncementsPanel />
-                    </CardStaggerItem>
-                  )}
-                  {showFAQPanel && (
-                    <CardStaggerItem>
-                      <FAQPanel />
-                    </CardStaggerItem>
-                  )}
-                </div>
+              {showAnnouncementsPanel && (
+                <CardStaggerItem className={showApiInfoPanel ? 'xl:col-span-7' : 'xl:col-span-6'}>
+                  <AnnouncementsPanel />
+                </CardStaggerItem>
+              )}
+              {showFAQPanel && (
+                <CardStaggerItem className={showApiInfoPanel ? 'xl:col-span-7' : 'xl:col-span-6'}>
+                  <FAQPanel />
+                </CardStaggerItem>
               )}
               {showUptimePanel && (
-                <CardStaggerItem>
+                <CardStaggerItem className={showApiInfoPanel ? 'xl:col-span-5' : 'xl:col-span-6'}>
                   <UptimePanel />
                 </CardStaggerItem>
               )}

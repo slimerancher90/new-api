@@ -1,0 +1,282 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.cosmic-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.cosmic-backdrop {
+  position: fixed;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 56% 4%, color-mix(in oklch, var(--primary) 9%, transparent), transparent 51%),
+    radial-gradient(ellipse at 8% 50%, color-mix(in oklch, var(--chart-2) 5%, transparent), transparent 48%),
+    var(--background);
+}
+
+.cosmic-backdrop > * {
+  position: absolute;
+}
+
+.cosmic-space-stars {
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 18px 28px, color-mix(in oklch, var(--foreground) 55%, transparent) 98%, transparent),
+    radial-gradient(1px 1px at 106px 74px, color-mix(in oklch, var(--primary) 70%, white) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 167px 139px, color-mix(in oklch, var(--foreground) 60%, transparent) 98%, transparent);
+  background-size: 221px 188px, 337px 271px, 419px 323px;
+  opacity: 0.23;
+}
+
+.dark .cosmic-space-stars {
+  opacity: 0.52;
+}
+
+.cosmic-space-nebula {
+  top: -34rem;
+  left: 12%;
+  width: 76rem;
+  height: 52rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in oklch, var(--chart-2) 14%, transparent), color-mix(in oklch, var(--primary) 10%, transparent) 38%, transparent 72%);
+  filter: blur(48px);
+  opacity: 0.48;
+  animation: cosmic-page-nebula 32s ease-in-out infinite;
+}
+
+.cosmic-space-orbit {
+  top: 19%;
+  right: 9%;
+  width: 20rem;
+  height: 5.5rem;
+  border: 1px solid color-mix(in oklch, var(--primary) 11%, transparent);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  opacity: 0.4;
+}
+
+.cosmic-space-planet {
+  top: 12%;
+  right: 16%;
+  width: 4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 31% 27%, #dbeafe, #60a5fa 24%, #4f46e5 61%, #172554);
+  box-shadow: inset -9px -7px 14px rgb(5 10 32 / 48%), 0 0 30px color-mix(in oklch, var(--primary) 24%, transparent);
+  opacity: 0.42;
+}
+
+.cosmic-space-moon {
+  top: 44%;
+  right: 7%;
+  width: 0.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fef3c7, #f59e0b 52%, #7c2d12);
+  opacity: 0.52;
+}
+
+.cosmic-space-black-hole {
+  top: 4.5rem;
+  right: max(4%, calc((100vw - 94rem) / 2));
+  width: clamp(7rem, 12vw, 12rem);
+  aspect-ratio: 1;
+  opacity: 0.45;
+}
+
+.cosmic-space-accretion {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, transparent 0deg, rgb(56 189 248 / 20%) 42deg, rgb(167 139 250 / 90%) 108deg, rgb(34 211 238 / 50%) 165deg, transparent 225deg, rgb(217 70 239 / 62%) 292deg, transparent 360deg);
+  filter: blur(3px);
+  animation: cosmic-page-spin 32s linear infinite;
+}
+
+.cosmic-space-accretion > span {
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  background: #03040b;
+  box-shadow: 0 0 22px 10px #03040b;
+}
+
+.cosmic-space-event-horizon {
+  position: absolute;
+  inset: 22%;
+  border: 1px solid rgb(221 214 254 / 60%);
+  border-radius: 50%;
+  box-shadow: 0 0 28px 4px rgb(139 92 246 / 40%);
+  animation: cosmic-page-pulse 5.5s ease-in-out infinite;
+}
+
+.cosmic-space-lensing {
+  position: absolute;
+  top: 36%;
+  right: -3%;
+  left: -3%;
+  height: 27%;
+  border: 1px solid rgb(125 211 252 / 35%);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+
+.cosmic-workspace > header,
+.cosmic-workspace > div {
+  position: relative;
+  z-index: 1;
+}
+
+.cosmic-workspace [data-sidebar='sidebar'] {
+  border-color: color-mix(in oklch, var(--border) 65%, transparent);
+  background-color: color-mix(in oklch, var(--sidebar) 88%, transparent);
+  backdrop-filter: blur(24px);
+}
+
+.cosmic-workspace [data-slot='sidebar-inset'] {
+  background-color: color-mix(in oklch, var(--background) 78%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.cosmic-app-header {
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 72%, transparent);
+  background: color-mix(in oklch, var(--background) 76%, transparent);
+  backdrop-filter: blur(22px);
+}
+
+.cosmic-page {
+  background:
+    radial-gradient(ellipse at 56% 0%, color-mix(in oklch, var(--primary) 7%, transparent), transparent 58%),
+    color-mix(in oklch, var(--background) 28%, transparent);
+}
+
+.cosmic-page-heading {
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
+  background: linear-gradient(90deg, color-mix(in oklch, var(--card) 63%, transparent), transparent 72%);
+}
+
+.cosmic-page-footer {
+  border-color: color-mix(in oklch, var(--border) 62%, transparent);
+  background: color-mix(in oklch, var(--background) 70%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.cosmic-surface {
+  border-color: color-mix(in oklch, var(--border) 78%, transparent);
+  background-color: color-mix(in oklch, var(--card) 82%, transparent);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 18px 48px -38px rgb(2 6 23 / 38%);
+}
+
+.cosmic-public > header {
+  z-index: 5;
+}
+
+.cosmic-public-content {
+  position: relative;
+  z-index: 1;
+}
+
+.cosmic-public-nav {
+  border-color: color-mix(in oklch, var(--border) 70%, transparent);
+  background-color: color-mix(in oklch, var(--background) 73%, transparent);
+  backdrop-filter: blur(24px);
+}
+
+.cosmic-shell:has(.cosmic-overview) .cosmic-space-black-hole {
+  top: 0.5rem;
+  right: 2rem;
+  width: clamp(9rem, 16vw, 15rem);
+  opacity: 0.78;
+}
+
+.cosmic-shell:has(.cosmic-overview) .cosmic-space-planet {
+  top: 18rem;
+  right: auto;
+  left: 2.5rem;
+  width: 5rem;
+  opacity: 0.62;
+}
+
+.cosmic-shell:has(.cosmic-overview) .cosmic-space-orbit {
+  top: 20rem;
+  right: auto;
+  left: 1.3rem;
+  width: 7rem;
+  height: 2rem;
+  border-color: color-mix(in oklch, var(--primary) 26%, transparent);
+}
+
+.cosmic-shell:has(.cosmic-overview) .cosmic-space-moon {
+  top: 28rem;
+  right: 19%;
+  width: 2rem;
+  opacity: 0.75;
+}
+
+.cosmic-shell:has(.cosmic-overview) .cosmic-space-nebula {
+  top: -27rem;
+  left: 6%;
+  opacity: 0.74;
+}
+
+.cosmic-overview-lift {
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cosmic-overview-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes cosmic-page-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cosmic-page-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes cosmic-page-nebula {
+  0%, 100% { transform: translate3d(-2%, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, 4%, 0) scale(1.09); }
+}
+
+@media (max-width: 768px) {
+  .cosmic-space-black-hole { top: 7rem; right: -3.5rem; opacity: 0.25; }
+  .cosmic-space-planet { top: 38%; right: 4%; width: 2.5rem; opacity: 0.25; }
+  .cosmic-space-orbit { right: -5rem; opacity: 0.2; }
+  .cosmic-shell:has(.cosmic-overview) .cosmic-space-black-hole { top: 1rem; right: 0.5rem; width: 6.5rem; opacity: 0.55; }
+  .cosmic-shell:has(.cosmic-overview) .cosmic-space-planet { top: 28rem; left: -1rem; width: 3rem; opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-space-nebula,
+  .cosmic-space-accretion,
+  .cosmic-space-event-horizon,
+  .cosmic-overview-lift {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -23,6 +23,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 
 interface PanelWrapperProps {
+  'aria-label'?: string
   title: ReactNode
   description?: ReactNode
   loading?: boolean
@@ -42,7 +43,7 @@ function PanelHeader(props: {
 }) {
   const heading = (
     <div className='flex flex-col gap-1'>
-      <div className='text-sm font-semibold'>{props.title}</div>
+      <h3 className='text-sm font-semibold'>{props.title}</h3>
       {props.description != null && (
         <div className='text-muted-foreground text-xs'>{props.description}</div>
       )}
@@ -68,24 +69,24 @@ export function PanelWrapper(props: PanelWrapperProps) {
   const resolvedEmptyMessage = props.emptyMessage ?? t('No data available')
   const height = props.height ?? 'h-64'
   const frameClassName = cn(
-    'cosmic-overview-lift relative group overflow-hidden rounded-2xl border bg-card/60 shadow-xs backdrop-blur-md transition-all duration-300 hover:border-primary/30 hover:bg-card/80 hover:shadow-md',
+    'cosmic-surface cosmic-overview-lift group relative overflow-hidden rounded-2xl border transition-all duration-300 hover:border-primary/30 hover:shadow-md',
     props.className
   )
 
   if (props.loading) {
     return (
-      <div className={frameClassName}>
+      <section className={frameClassName} aria-label={props['aria-label']}>
         <PanelHeader title={props.title} description={props.description} />
         <div className={cn('p-4 sm:p-5', props.contentClassName)}>
           <Skeleton className={`w-full ${height}`} />
         </div>
-      </div>
+      </section>
     )
   }
 
   if (props.empty) {
     return (
-      <div className={frameClassName}>
+      <section className={frameClassName} aria-label={props['aria-label']}>
         <PanelHeader title={props.title} description={props.description} />
         <div
           className={cn(
@@ -96,12 +97,12 @@ export function PanelWrapper(props: PanelWrapperProps) {
         >
           {resolvedEmptyMessage}
         </div>
-      </div>
+      </section>
     )
   }
 
   return (
-    <div className={frameClassName}>
+    <section className={frameClassName} aria-label={props['aria-label']}>
       <PanelHeader
         title={props.title}
         description={props.description}
@@ -110,6 +111,6 @@ export function PanelWrapper(props: PanelWrapperProps) {
       <div className={cn('p-4 sm:p-5', props.contentClassName)}>
         {props.children}
       </div>
-    </div>
+    </section>
   )
 }
