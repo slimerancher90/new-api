@@ -745,3 +745,95 @@ For commercial licensing, please contact support@quantumnous.com
     display: none;
   }
 }
+
+/* ── Landing showcase (animated feature section) ── */
+@keyframes showcase-aurora-drift {
+  0% {
+    transform: translate3d(-8%, -4%, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) rotate(12deg) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-8%, -4%, 0) rotate(0deg) scale(1);
+  }
+}
+.showcase-aurora {
+  animation: showcase-aurora-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes showcase-conic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.showcase-orbit-ring {
+  animation: showcase-conic-spin 24s linear infinite;
+}
+.showcase-orbit-ring-reverse {
+  animation: showcase-conic-spin 32s linear infinite reverse;
+}
+
+@keyframes showcase-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.72);
+  }
+}
+.showcase-pulse-dot {
+  animation: showcase-pulse-dot 2.4s ease-in-out infinite;
+}
+
+@keyframes showcase-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.showcase-marquee {
+  animation: showcase-marquee 36s linear infinite;
+  will-change: transform;
+}
+.showcase-marquee-container:hover .showcase-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes showcase-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.showcase-float {
+  animation: showcase-float 6s ease-in-out infinite;
+}
+
+@keyframes showcase-shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+.showcase-shimmer-text {
+  background-size: 200% auto;
+  animation: showcase-shimmer 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-aurora,
+  .showcase-orbit-ring,
+  .showcase-orbit-ring-reverse,
+  .showcase-pulse-dot,
+  .showcase-marquee,
+  .showcase-float,
+  .showcase-shimmer-text {
+    animation: none !important;
+  }
+}
