@@ -17,11 +17,21 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
-import { Construction } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Blocks,
+  ChartNoAxesCombined,
+  KeyRound,
+  Route,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { PublicLayout } from '@/components/layout'
 import { RichContent } from '@/components/rich-content'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { isHttpUrl, isLikelyHtml } from '@/lib/content-format'
 import { requireServerSuccess } from '@/lib/server-error-message'
@@ -31,84 +41,122 @@ import { getAboutContent } from './api'
 function EmptyAboutState() {
   const { t } = useTranslation()
   const currentYear = new Date().getFullYear()
+  const features = [
+    {
+      icon: Blocks,
+      title: t('One API for every model'),
+      description: t(
+        'Connect to leading AI providers through a consistent, OpenAI-compatible interface.'
+      ),
+    },
+    {
+      icon: Route,
+      title: t('Smarter model routing'),
+      description: t(
+        'Route requests across providers and channels to keep your applications moving.'
+      ),
+    },
+    {
+      icon: KeyRound,
+      title: t('Fine-grained access'),
+      description: t(
+        'Manage API keys, users, and permissions from one self-hosted control plane.'
+      ),
+    },
+    {
+      icon: ChartNoAxesCombined,
+      title: t('Usage you can understand'),
+      description: t(
+        'Track requests, tokens, and costs with clear, detailed usage records.'
+      ),
+    },
+  ]
+  const providers = [
+    { name: 'OpenAI', indicatorClass: 'bg-emerald-500' },
+    { name: 'Claude', indicatorClass: 'bg-amber-500' },
+    { name: 'Gemini', indicatorClass: 'bg-blue-500' },
+  ]
 
   return (
-    <div className='flex min-h-[60vh] items-center justify-center p-8'>
-      <div className='max-w-2xl space-y-6 text-center'>
-        <div className='flex justify-center'>
-          <Construction className='text-muted-foreground h-24 w-24' />
+    <div className='mx-auto max-w-6xl px-4 py-10 sm:py-16'>
+      <section className='relative isolate overflow-hidden rounded-3xl border bg-card px-6 py-12 shadow-sm sm:px-12 sm:py-16'>
+        <div aria-hidden='true' className='pointer-events-none absolute -top-36 right-[-5rem] z-0 size-[30rem] rounded-full bg-primary/10 blur-3xl' />
+        <div aria-hidden='true' className='pointer-events-none absolute -bottom-48 left-[-7rem] z-0 size-[28rem] rounded-full bg-primary/5 blur-3xl' />
+        <div className='relative z-10 max-w-3xl'>
+          <div className='text-primary mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-semibold tracking-wide'>
+            <Sparkles aria-hidden='true' className='size-3.5' />
+            {t('One platform. Every model.')}
+          </div>
+          <h1 className='text-4xl font-semibold tracking-tight sm:text-6xl'>
+            {t('Your AI stack,')} <span className='text-primary'>{t('connected.')}</span>
+          </h1>
+          <p className='text-muted-foreground mt-5 max-w-2xl text-base leading-7 sm:text-lg'>
+            {t('New API brings models, providers, and usage management together behind one reliable gateway, built for teams that want control without the complexity.')}
+          </p>
+          <div className='mt-8 flex flex-wrap items-center gap-3'>
+            <Button
+              render={
+                <a href='https://github.com/QuantumNous/new-api' target='_blank' rel='noopener noreferrer' />
+              }
+              size='lg'
+            >
+              {t('Explore the project')}
+              <ArrowUpRight aria-hidden='true' />
+            </Button>
+            <span className='text-muted-foreground inline-flex items-center gap-2 px-2 text-sm'>
+              <ShieldCheck aria-hidden='true' className='size-4 text-primary' />
+              {t('Open source and self-hosted')}
+            </span>
+          </div>
         </div>
-        <div className='space-y-2'>
-          <h2 className='text-2xl font-bold'>{t('No About Content Set')}</h2>
-          <p className='text-muted-foreground'>
-            {t(
-              'The administrator has not configured any about content yet. You can set it in the settings page, supporting HTML or URL.'
-            )}
-          </p>
+        <div aria-hidden='true' className='relative z-10 mt-12 grid max-w-3xl grid-cols-3 gap-3 sm:mt-16 sm:gap-4'>
+          {providers.map((provider) => (
+            <div key={provider.name} className='bg-background/70 flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs font-medium shadow-sm sm:py-4 sm:text-sm'>
+              <span className={`size-2 rounded-full ${provider.indicatorClass}`} />
+              {provider.name}
+            </div>
+          ))}
         </div>
-        <div className='space-y-4 text-sm'>
-          <p>
-            {t('New API Project Repository:')}{' '}
-            <a
-              href='https://github.com/QuantumNous/new-api'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('https://github.com/QuantumNous/new-api')}
-            </a>
-          </p>
-          <p className='text-muted-foreground'>
-            <a
-              href='https://github.com/QuantumNous/new-api'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('NewAPI')}
-            </a>{' '}
-            © {currentYear}{' '}
-            <a
-              href='https://github.com/QuantumNous'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('QuantumNous')}
-            </a>{' '}
-            {t('| Based on')}{' '}
-            <a
-              href='https://github.com/songquanpeng/one-api'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('One API')}
-            </a>{' '}
-            © 2023{' '}
-            <a
-              href='https://github.com/songquanpeng'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('JustSong')}
-            </a>
-          </p>
-          <p className='text-muted-foreground'>
-            {t('This project must be used in compliance with the')}{' '}
-            <a
-              href='https://github.com/QuantumNous/new-api/blob/main/LICENSE'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-primary hover:underline'
-            >
-              {t('AGPL v3.0 License')}
-            </a>
-            .
-          </p>
+      </section>
+
+      <section className='py-12 sm:py-16' aria-labelledby='about-features-title'>
+        <div className='mb-7 flex flex-col gap-2 sm:mb-8'>
+          <p className='text-primary text-xs font-semibold tracking-[0.18em] uppercase'>{t('Built for the way you build')}</p>
+          <h2 id='about-features-title' className='text-2xl font-semibold tracking-tight sm:text-3xl'>
+            {t('Everything you need to run AI, in one place.')}
+          </h2>
         </div>
-      </div>
+        <div className='grid gap-4 sm:grid-cols-2'>
+          {features.map((feature) => {
+            const Icon = feature.icon
+            return (
+              <Card key={feature.title} className='bg-card/70 transition-colors hover:bg-card'>
+                <CardContent className='flex gap-4 p-5 sm:p-6'>
+                  <div className='bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl'>
+                    <Icon aria-hidden='true' className='size-5' />
+                  </div>
+                  <div className='space-y-1.5'>
+                    <h3 className='font-semibold'>{feature.title}</h3>
+                    <p className='text-muted-foreground text-sm leading-6'>{feature.description}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            )
+          })}
+        </div>
+      </section>
+
+      <footer className='border-t pt-6 text-xs leading-6 text-muted-foreground sm:flex sm:items-center sm:justify-between sm:gap-6'>
+        <p>
+          <a href='https://github.com/QuantumNous/new-api' target='_blank' rel='noopener noreferrer' className='text-foreground font-medium hover:text-primary'>New API</a>{' '}
+          © {currentYear} {t('QuantumNous')} · {t('| Based on')}{' '}
+          <a href='https://github.com/songquanpeng/one-api' target='_blank' rel='noopener noreferrer' className='hover:text-primary'>{t('One API')}</a>{' '}
+          © 2023 <a href='https://github.com/songquanpeng' target='_blank' rel='noopener noreferrer' className='hover:text-primary'>{t('JustSong')}</a>
+        </p>
+        <a href='https://github.com/QuantumNous/new-api/blob/main/LICENSE' target='_blank' rel='noopener noreferrer' className='mt-2 inline-block hover:text-primary sm:mt-0'>
+          {t('Licensed under AGPL v3.0')}
+        </a>
+      </footer>
     </div>
   )
 }
