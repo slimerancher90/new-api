@@ -64,7 +64,6 @@ import {
   useDashboardContentVisibility,
 } from '../../hooks/use-status-data'
 import { AnnouncementsPanel } from './announcements-panel'
-import { ApiInfoPanel } from './api-info-panel'
 import { FAQPanel } from './faq-panel'
 import { SummaryCards } from './summary-cards'
 import { UptimePanel } from './uptime-panel'
@@ -442,7 +441,6 @@ export function OverviewDashboard() {
   const user = useAuthStore((state) => state.auth.user)
   const { items: apiInfoItems } = useApiInfo()
   const {
-    apiInfo: showApiInfoPanel,
     announcements: showAnnouncementsPanel,
     faq: showFAQPanel,
     uptimeKuma: showUptimePanel,
@@ -590,10 +588,7 @@ export function OverviewDashboard() {
   const setupGuideExpanded =
     manualSetupGuideExpanded ?? (setupStatusReady && !setupComplete)
   const showContentPanels =
-    showApiInfoPanel ||
-    showAnnouncementsPanel ||
-    showFAQPanel ||
-    showUptimePanel
+    showAnnouncementsPanel || showFAQPanel || showUptimePanel
 
   const handleSetupGuideToggle = () => {
     const nextExpanded = !setupGuideExpanded
@@ -759,24 +754,23 @@ export function OverviewDashboard() {
           )}
 
           {showContentPanels && (
-            <CardStaggerContainer className='grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12'>
-              {showApiInfoPanel && (
-                <CardStaggerItem className='md:col-span-2 xl:col-span-5'>
-                  <ApiInfoPanel />
-                </CardStaggerItem>
-              )}
+            <CardStaggerContainer className='grid grid-cols-1 gap-4 md:grid-cols-2'>
               {showAnnouncementsPanel && (
-                <CardStaggerItem className={showApiInfoPanel ? 'xl:col-span-7' : 'xl:col-span-6'}>
+                <CardStaggerItem className='min-w-0 md:col-span-2'>
                   <AnnouncementsPanel />
                 </CardStaggerItem>
               )}
               {showFAQPanel && (
-                <CardStaggerItem className={showApiInfoPanel ? 'xl:col-span-7' : 'xl:col-span-6'}>
+                <CardStaggerItem
+                  className={cn('min-w-0', !showUptimePanel && 'md:col-span-2')}
+                >
                   <FAQPanel />
                 </CardStaggerItem>
               )}
               {showUptimePanel && (
-                <CardStaggerItem className={showApiInfoPanel ? 'xl:col-span-5' : 'xl:col-span-6'}>
+                <CardStaggerItem
+                  className={cn('min-w-0', !showFAQPanel && 'md:col-span-2')}
+                >
                   <UptimePanel />
                 </CardStaggerItem>
               )}

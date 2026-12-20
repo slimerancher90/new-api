@@ -36,6 +36,7 @@ import { OverviewDashboard } from '../overview-dashboard'
 const storageKey = 'dashboard_overview_setup_guide_expanded'
 let client: QueryClient
 let keyLookupError: Error | null
+let dashboardStatus: Record<string, unknown>
 
 beforeEach(() => {
   window.localStorage.clear()
@@ -52,6 +53,12 @@ beforeEach(() => {
     defaultOptions: { queries: { retry: false } },
   })
   keyLookupError = null
+  dashboardStatus = {
+    api_info_enabled: false,
+    announcements_enabled: false,
+    faq_enabled: false,
+    uptime_kuma_enabled: false,
+  }
   vi.spyOn(api, 'get').mockImplementation(async (url) => {
     switch (url) {
       case '/api/token/?p=1&size=10':
@@ -67,12 +74,7 @@ beforeEach(() => {
       case '/api/status':
         return {
           data: {
-            data: {
-              api_info_enabled: false,
-              announcements_enabled: false,
-              faq_enabled: false,
-              uptime_kuma_enabled: false,
-            },
+            data: dashboardStatus,
           },
         }
       case '/api/user/models':
@@ -107,6 +109,37 @@ async function renderOverview() {
 }
 
 describe('overview setup guide', () => {
+  it.each([
+    { announcements: [] },
+    { announcements: [{ content: 'Scheduled platform update', type: 'info' }] },
+  ])(
+    'gives announcements the full row and keeps configured API info out of Overview with notices $announcements',
+    async ({ announcements }) => {
+      dashboardStatus = {
+        ...dashboardStatus,
+        api_info_enabled: true,
+        api_info: [
+          {
+            route: 'Global',
+            description: 'Worldwide access',
+            url: 'https://api.example.com/v1',
+            color: 'blue',
+          },
+        ],
+        announcements_enabled: true,
+        announcements,
+      }
+      await renderOverview()
+
+      const panel = await screen.findByRole('region', { name: 'Announcements' })
+      expect(panel).toBeVisible()
+      expect(panel.parentElement).toHaveClass('md:col-span-2')
+      expect(
+        screen.queryByRole('region', { name: 'API Info' })
+      ).not.toBeInTheDocument()
+    }
+  )
+
   it('keeps the Overview free of the Performance Health panel for admins', async () => {
     useAuthStore.getState().auth.setUser({
       id: 1,

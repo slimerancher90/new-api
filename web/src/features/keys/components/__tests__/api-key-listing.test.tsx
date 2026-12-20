@@ -50,6 +50,7 @@ import {
   useSystemConfigStore,
 } from '@/stores/system-config-store'
 
+import { ApiKeys } from '../../index'
 import { apiKeySchema, type ApiKey } from '../../types'
 import { ApiKeyQuotaCell } from '../api-key-quota-cell'
 import { useApiKeysColumns } from '../api-keys-columns'
@@ -306,7 +307,8 @@ function KeysPage() {
 async function renderKeysPage(
   status = 1,
   overrides: Partial<ApiKey> = {},
-  systemStatus: Record<string, unknown> = {}
+  systemStatus: Record<string, unknown> = {},
+  component = KeysPage
 ) {
   let currentKey = { ...key, status, ...overrides }
   vi.mocked(api.get).mockImplementation(async (url) => {
@@ -335,7 +337,7 @@ async function renderKeysPage(
   const keysRoute = createRoute({
     getParentRoute: () => auth,
     path: 'keys/',
-    component: KeysPage,
+    component,
   })
   const router = createRouter({
     routeTree: root.addChildren([auth.addChildren([keysRoute])]),
@@ -352,6 +354,55 @@ async function renderKeysPage(
   await screen.findByText(currentKey.name)
   return { post, put }
 }
+
+it.each([true, false])(
+  'keeps the API Keys table available and shows API Info only when enabled (%s)',
+  async (enabled) => {
+    const user = userEvent.setup()
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText')
+    const url = 'https://api.example.com/v1'
+    await renderKeysPage(
+      1,
+      {},
+      {
+        api_info_enabled: enabled,
+        api_info: [
+          {
+            route: 'Global',
+            description: 'Worldwide access',
+            url,
+            color: 'blue',
+          },
+        ],
+      },
+      ApiKeys
+    )
+
+    expect(screen.getByRole('heading', { name: 'API Keys' })).toBeVisible()
+    const table = screen.getByRole('table')
+    expect(within(table).getByRole('columnheader', { name: 'Name' })).toBeVisible()
+    expect(within(table).getByText(key.name)).toBeVisible()
+
+    if (!enabled) {
+      expect(
+        screen.queryByRole('region', { name: 'API Info' })
+      ).not.toBeInTheDocument()
+      return
+    }
+
+    const panel = screen.getByRole('region', { name: 'API Info' })
+    expect(panel).toBeVisible()
+    expect(
+      panel.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+    expect(within(panel).getByText(url)).toBeVisible()
+    await user.click(within(panel).getByRole('button', { name: 'Copy URL' }))
+    expect(writeText).toHaveBeenCalledWith(url)
+    expect(
+      await within(panel).findByRole('button', { name: 'Copied' })
+    ).toBeVisible()
+  }
+)
 
 it('combines creation and last use while keeping expiry, models and IP restrictions separate', async () => {
   await renderKeysPage()

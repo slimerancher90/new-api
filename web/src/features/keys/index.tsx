@@ -19,6 +19,8 @@ For commercial licensing, please contact support@quantumnous.com
 import { useTranslation } from 'react-i18next'
 
 import { SectionPageLayout } from '@/components/layout'
+import { ApiInfoPanel } from '@/features/dashboard/components/overview/api-info-panel'
+import { useDashboardContentVisibility } from '@/features/dashboard/hooks/use-status-data'
 
 import { ApiKeysDialogs } from './components/api-keys-dialogs'
 import { ApiKeysPrimaryButtons } from './components/api-keys-primary-buttons'
@@ -27,6 +29,8 @@ import { ApiKeysTable } from './components/api-keys-table'
 
 export function ApiKeys() {
   const { t } = useTranslation()
+  const { apiInfo: showApiInfoPanel } = useDashboardContentVisibility()
+
   return (
     <ApiKeysProvider>
       <SectionPageLayout fixedContent>
@@ -35,7 +39,16 @@ export function ApiKeys() {
           <ApiKeysPrimaryButtons />
         </SectionPageLayout.Actions>
         <SectionPageLayout.Content>
-          <ApiKeysTable />
+          <div className='flex h-full min-h-0 flex-col gap-4'>
+            {showApiInfoPanel && (
+              <div className='shrink-0'>
+                <ApiInfoPanel />
+              </div>
+            )}
+            <div className='min-h-0 flex-1'>
+              <ApiKeysTable />
+            </div>
+          </div>
         </SectionPageLayout.Content>
       </SectionPageLayout>
 
