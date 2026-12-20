@@ -628,8 +628,10 @@ export function OverviewDashboard() {
   }
 
   return (
-    <SectionPageLayout>
-      <SectionPageLayout.Title>{t('Overview')}</SectionPageLayout.Title>
+    <SectionPageLayout className="relative bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,color-mix(in_oklch,var(--primary)_15%,transparent),transparent)]">
+      <SectionPageLayout.Title className="text-2xl font-bold tracking-tight text-foreground/90">
+        {t('Overview')}
+      </SectionPageLayout.Title>
       <SectionPageLayout.Actions>
         {setupStatusReady && setupComplete && (
           <Button
