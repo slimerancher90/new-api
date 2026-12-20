@@ -21,6 +21,7 @@ import {
   act,
   cleanup,
   render,
+  renderHook,
   screen,
   within,
   waitFor,
@@ -28,7 +29,11 @@ import {
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import { ApiInfoPanel } from '@/features/dashboard/components/overview/api-info-panel'
+import { useUpdateOption } from '@/features/system-settings/hooks/use-update-option'
+import { api } from '@/lib/api'
 import { STATUS_QUERY_KEY, type StatusData } from '@/lib/status-query'
+import { useSystemConfigStore } from '@/stores/system-config-store'
 
 import { ApiKeysPrimaryButtons } from '../api-keys-primary-buttons'
 import { ApiKeysProvider } from '../api-keys-provider'
@@ -37,6 +42,7 @@ let client: QueryClient
 
 beforeEach(() => {
   localStorage.clear()
+  useSystemConfigStore.setState(useSystemConfigStore.getInitialState(), true)
   client = new QueryClient({
     defaultOptions: { queries: { enabled: false, retry: false } },
   })
@@ -46,14 +52,16 @@ afterEach(() => {
   cleanup()
   client.clear()
   localStorage.clear()
+  useSystemConfigStore.setState(useSystemConfigStore.getInitialState(), true)
 })
 
-function renderAddresses(status: StatusData) {
+function renderAddresses(status: StatusData, showInfo = false) {
   client.setQueryData(STATUS_QUERY_KEY, status)
   return render(
     <QueryClientProvider client={client}>
       <ApiKeysProvider>
         <ApiKeysPrimaryButtons />
+        {showInfo && <ApiInfoPanel />}
       </ApiKeysProvider>
     </QueryClientProvider>
   )
@@ -214,3 +222,78 @@ it('keeps long addresses readable within the scrollable panel and updates when c
   )
   expect(await navigator.clipboard.readText()).toBe('https://new.example.com')
 })
+
+it.each([
+  { key: 'console_setting.api_info', enabled: true },
+  { key: 'console_setting.api_info_enabled', enabled: false },
+])(
+  'refreshes API Info and API Addresses immediately after saving $key',
+  async ({ key, enabled }) => {
+    const user = userEvent.setup()
+    const originalAddress = {
+      route: 'Global',
+      description: 'Worldwide access',
+      url: 'https://old.example.com',
+      color: 'blue',
+    }
+    const updatedAddress = {
+      ...originalAddress,
+      url: 'https://new.example.com',
+    }
+    const originalStatus = {
+      api_info_enabled: true,
+      api_info: [originalAddress],
+      server_address: 'https://gateway.example.com',
+    }
+    const updatedStatus = {
+      ...originalStatus,
+      api_info_enabled: enabled,
+      api_info: enabled ? [updatedAddress] : [originalAddress],
+    }
+    vi.spyOn(api, 'get').mockImplementation(async (url) => {
+      if (url !== '/api/status') throw new Error(`Unexpected GET ${url}`)
+      return { data: { success: true, data: updatedStatus } }
+    })
+    vi.spyOn(api, 'put').mockResolvedValue({ data: { success: true } })
+    client.setDefaultOptions({ queries: { enabled: true, retry: false } })
+    localStorage.setItem('status', JSON.stringify(originalStatus))
+    renderAddresses(originalStatus, true)
+    const update = renderHook(() => useUpdateOption(), {
+      wrapper: ({ children }) => (
+        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+      ),
+    })
+    const panel = screen.getByRole('region', { name: 'API Info' })
+    expect(within(panel).getByText(originalAddress.url)).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'API Addresses' }))
+    const dialog = await screen.findByRole('dialog', { name: 'API Addresses' })
+    expect(within(dialog).getByText(originalAddress.url)).toBeVisible()
+
+    await act(async () => {
+      await update.result.current.mutateAsync({
+        key,
+        value: enabled ? JSON.stringify([updatedAddress]) : false,
+      })
+    })
+
+    if (enabled) {
+      expect(await within(panel).findByText(updatedAddress.url)).toBeVisible()
+    } else {
+      expect(
+        await within(panel).findByText('No API routes configured')
+      ).toBeVisible()
+    }
+    expect(within(panel).queryByText(originalAddress.url)).not.toBeInTheDocument()
+    expect(
+      await within(dialog).findByText(
+        enabled ? updatedAddress.url : originalStatus.server_address
+      )
+    ).toBeVisible()
+    expect(within(dialog).queryByText(originalAddress.url)).not.toBeInTheDocument()
+    await waitFor(() =>
+      expect(JSON.parse(localStorage.getItem('status') ?? 'null')).toEqual(
+        updatedStatus
+      )
+    )
+  }
+)
